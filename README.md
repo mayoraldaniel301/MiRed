@@ -16,7 +16,7 @@ Todo se queda en tu PC.
 ![Rust](https://img.shields.io/badge/Rust-1.75%2B-f97316?logo=rust&logoColor=white)
 ![React + TypeScript](https://img.shields.io/badge/React%2018%20%2B%20TypeScript-5-3178c6?logo=typescript&logoColor=white)
 
-[Descargar](https://github.com/mayoraldaniel301/MiRed/releases/latest) · [Landing](landing/index.html) · [Preguntas frecuentes](docs/PREGUNTAS-FRECUENTES.md) · [Cambios](CHANGELOG.md) · [Seguridad](SECURITY.md)
+[Descargar](https://github.com/mayoraldaniel301/MiRed/releases/latest) · [Web](https://mired-51d.pages.dev) · [Landing](landing/index.html) · [Preguntas frecuentes](docs/PREGUNTAS-FRECUENTES.md) · [Cambios](CHANGELOG.md) · [Seguridad](SECURITY.md)
 
 </div>
 
@@ -221,7 +221,13 @@ Todo lo que hace la interfaz se puede usar desde `http://127.0.0.1:18082/api`:
 
 ## Landing
 
-La landing está en [`landing/`](landing/index.html): HTML y CSS estáticos, sin JavaScript ni dependencias externas. Para publicarla en Cloudflare Pages basta con subir esa carpeta como directorio de salida (sin comando de compilación). `node scripts/verificar-landing.mjs` comprueba que no haya enlaces ni imágenes rotas.
+La landing está en [`landing/`](landing/index.html): HTML y CSS estáticos, sin JavaScript ni dependencias externas. Está publicada en Cloudflare Pages: <https://mired-51d.pages.dev>. Para actualizarla, sube esa carpeta como directorio de salida (sin comando de compilación):
+
+```powershell
+npx wrangler pages deploy landing --project-name mired --branch main
+```
+
+`node scripts/verificar-landing.mjs` comprueba que no haya enlaces ni imágenes rotas.
 
 ## Contribuir
 
