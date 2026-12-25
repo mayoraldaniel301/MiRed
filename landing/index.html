@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiRed — Mira quién está en tu Wi-Fi, sin nube y sin cuentas</title>
+  <meta name="description" content="MiRed es un escáner de red Wi-Fi local para Windows: dispositivos, salud de la red, alertas e historial. Todo se queda en tu PC. Gratis, sin cuentas, sin telemetría." />
+  <meta name="theme-color" content="#05070f" />
+  <meta property="og:title" content="MiRed — Tu Wi-Fi, bajo control" />
+  <meta property="og:description" content="Escáner de red Wi-Fi local para Windows. Sin nube, sin cuentas, sin telemetría. Tus datos se quedan en tu PC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="escritorio-inicio.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="MiRed, inicio">
+        <svg width="34" height="34" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#a78bfa" /></linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="#0a1024" />
+          <g fill="none" stroke="url(#lg-nav)" stroke-linecap="round">
+            <circle cx="256" cy="256" r="150" stroke-opacity="0.35" stroke-width="10" stroke-dasharray="3 26" />
+            <path d="M148 232a152 152 0 0 1 216 0" stroke-width="30" />
+            <path d="M186 284a98 98 0 0 1 140 0" stroke-width="30" />
+          </g>
+          <circle cx="256" cy="342" r="34" fill="url(#lg-nav)" />
+        </svg>
+        <span>MiRed<small>TU RED, EN LOCAL</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#funciones">Funciones</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/mayoraldaniel301/MiRed/releases/latest">Descargar</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero wrap">
+      <div class="badge"><i></i> v0.1.0 · Windows 10 y 11 · Gratis y de código abierto</div>
+      <h1>Mira quién está en tu Wi-Fi.<br /><span class="grad">Sin nube. Sin cuentas. Sin telemetría.</span></h1>
+      <p class="lead">MiRed escanea tu red local, reconoce cada dispositivo, te avisa cuando aparece alguien raro y te dice, con datos reales, cómo está tu conexión. Todo se queda en tu PC.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/mayoraldaniel301/MiRed/releases/latest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" /></svg>
+          Descargar para Windows
+        </a>
+        <a class="btn btn-ghost" href="#funciones">Ver qué hace</a>
+      </div>
+      <p class="hero-note">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> ZIP portable, sin instalador</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Datos solo en tu equipo</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Se usa desde el móvil con Tailscale</span>
+      </p>
+
+      <div class="stage">
+        <div class="shot">
+          <img src="escritorio-inicio.png" width="1440" height="1678" alt="Panel de inicio de MiRed en escritorio: saludo, salud de la red con 74 sobre 100, mapa visual de dispositivos y últimas alertas" />
+        </div>
+        <div class="phone">
+          <img src="movil-inicio.png" width="390" height="844" alt="MiRed en un móvil: salud de la red y resumen de dispositivos conectados" />
+        </div>
+      </div>
+    </div>
+
+    <!-- FUNCIONES -->
+    <section id="funciones">
+      <div class="wrap">
+        <span class="kicker">Funciones</span>
+        <h2>Lo que necesitas para entender tu red</h2>
+        <p class="sub">Quince funciones reales, conectadas entre sí y con datos de verdad. Nada de botones decorativos.</p>
+
+        <div class="features">
+          <article class="card">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><circle cx="12" cy="20" r="1" fill="currentColor" /></svg></div>
+            <h3>Escaneo con progreso en vivo</h3>
+            <p>Ping en paralelo a toda tu subred y comparación de la tabla ARP. Ves cada IP aparecer mientras se escanea, sin bloquear la interfaz.</p>
+          </article>
+          <article class="card">
+            <div class="ico violet"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg></div>
+            <h3>Ficha de cada dispositivo</h3>
+            <p>IP, MAC, fabricante según su prefijo, nombre del fabricante del sistema, tipo, última vez visto, si es router o «Este PC» y cuánto tiempo lleva conectado.</p>
+          </article>
+          <article class="card">
+            <div class="ico green"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg></div>
+            <h3>Reconocimiento que se recuerda</h3>
+            <p>Marca cada dispositivo como de confianza, desconocido, sospechoso o invitado. Se guarda en SQLite: no tienes que repetirlo en cada escaneo.</p>
+          </article>
+          <article class="card">
+            <div class="ico red"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg></div>
+            <h3>Alertas que llegan donde estás</h3>
+            <p>Dispositivo nuevo, sospechoso conectado o uno de confianza que desaparece. Aviso en Windows y, si quieres, un mensaje a un webhook de Discord.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m7 15 4-5 3 3 4-6" /></svg></div>
+            <h3>Historial con gráficas</h3>
+            <p>Quién se conecta, cuándo y cuántos a la vez. Gráficas por hora y por día, línea de tiempo de conexiones y exportación real a CSV y JSON.</p>
+          </article>
+          <article class="card">
+            <div class="ico green"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg></div>
+            <h3>Salud de tu red, 0 a 100</h3>
+            <p>Latencia al router e internet, pérdida de paquetes, dispositivos reconocidos y seguridad del Wi-Fi. Cada punto se explica y solo resta lo que de verdad se mide.</p>
+          </article>
+          <article class="card">
+            <div class="ico amber"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z" /></svg></div>
+            <h3>Consejos de seguridad reales</h3>
+            <p>Te dice qué hacer según lo que encuentra: revisar un sospechoso, poner nombre a un desconocido, cambiar un Wi-Fi con nombre de fábrica o mejorar el cifrado.</p>
+          </article>
+          <article class="card">
+            <div class="ico violet"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></div>
+            <h3>Escaneo de puertos con permiso</h3>
+            <p>Solo en dispositivos marcados como de confianza, solo si lo pides y solo tras confirmarlo. Comprueba unos pocos puertos habituales, nunca en equipos ajenos.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5" /><circle cx="5" cy="6" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="5" cy="18" r="2" /><circle cx="19" cy="18" r="2" /><path d="m6.6 7.3 3.2 3M17.4 7.3l-3.2 3M6.6 16.7l3.2-3M17.4 16.7l-3.2-3" /></svg></div>
+            <h3>Mapa visual animado</h3>
+            <p>Tu router en el centro y cada dispositivo alrededor, con color según su estado. Toca uno para ver su ficha y reconocerlo al instante.</p>
+          </article>
+          <article class="card">
+            <div class="ico violet"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4" /><path d="M2 21a7 7 0 0 1 14 0" /><path d="M19 8v6M16 11h6" /></svg></div>
+            <h3>Modo invitado con caducidad</h3>
+            <p>Marca el móvil de una visita como invitado durante unas horas. Mientras dura, no genera alertas. Cuando vence, vuelve a tratarse como un dispositivo normal.</p>
+          </article>
+          <article class="card">
+            <div class="ico green"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /><path d="M8 11h6M11 8v6" /></svg></div>
+            <h3>Buscar, filtrar y ordenar</h3>
+            <p>Encuentra por nombre, IP, MAC o fabricante. Filtra por estado y tipo, ordena a tu gusto y cambia entre tarjetas y lista compacta.</p>
+          </article>
+          <article class="card">
+            <div class="ico amber"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" /><path d="M12 8v4M12 16h.01" /></svg></div>
+            <h3>Tus datos, exportables y con copia</h3>
+            <p>Exporta dispositivos e historial a CSV o JSON. Haz copia de tu reconocimiento y ajustes y restáurala en otro PC. La copia nunca incluye el webhook ni secretos.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="4" /></svg></div>
+            <h3>Se queda a tu lado</h3>
+            <p>Se abre con Windows si lo activas y puedes lanzar un escaneo desde el móvil. Interfaz oscura, instalable como app (PWA) y pensada también para pantallas pequeñas.</p>
+          </article>
+          <article class="card">
+            <div class="ico green"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V8a5 5 0 0 1 10 0v3" /><path d="M12 15v2" /></svg></div>
+            <h3>Privado por diseño</h3>
+            <p>El servidor solo escucha en 127.0.0.1. No hay cuentas, nube ni telemetría. Si abres MiRed a otro equipo es porque tú montas Tailscale Serve, nada más.</p>
+          </article>
+          <article class="card">
+            <div class="ico violet"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14" /><path d="M2 19h20" /><path d="M9 7h6M9 11h6" /></svg></div>
+            <h3>Primer arranque que te acompaña</h3>
+            <p>Te pregunta tu nombre, te enseña lo básico en una pantalla y te deja escaneando en menos de un minuto. Sin registro, sin correo, sin letra pequeña.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPTURAS -->
+    <section id="capturas">
+      <div class="wrap">
+        <span class="kicker">Capturas reales</span>
+        <h2>Así se ve MiRed</h2>
+        <p class="sub">Hechas con la app en marcha sobre un conjunto de datos de demostración, en escritorio y en un móvil de 390 px de ancho. Lo que ves es lo que hay.</p>
+
+        <div class="gallery">
+          <figure>
+            <img src="escritorio-dispositivos.png" width="1440" height="1000" loading="lazy" alt="Vista de Dispositivos de MiRed en escritorio: buscador, filtros por estado y tarjetas con IP, fabricante y etiqueta de confianza" />
+            <figcaption>Dispositivos, con búsqueda, filtros y tarjetas</figcaption>
+          </figure>
+          <figure>
+            <img src="escritorio-salud.png" width="1440" height="1678" loading="lazy" alt="Vista de Salud de MiRed: puntuación 74 sobre 100, desglose por criterios y consejos de seguridad" />
+            <figcaption>Salud 0–100 explicada punto por punto</figcaption>
+          </figure>
+          <figure>
+            <img src="escritorio-historial.png" width="1440" height="1000" loading="lazy" alt="Vista de Historial de MiRed: gráficas de dispositivos por hora y por día, botones de exportación y línea de tiempo" />
+            <figcaption>Historial, gráficas y exportación</figcaption>
+          </figure>
+          <figure>
+            <img src="escritorio-inicio.png" width="1440" height="1678" loading="lazy" alt="Vista de Inicio de MiRed en escritorio: salud de la red, mapa visual y últimas alertas" />
+            <figcaption>Inicio: salud, mapa y alertas de un vistazo</figcaption>
+          </figure>
+        </div>
+
+        <div class="mobiles">
+          <figure>
+            <img src="movil-inicio.png" width="390" height="844" loading="lazy" alt="Inicio de MiRed en móvil con la salud de la red" />
+            <figcaption>Inicio</figcaption>
+          </figure>
+          <figure>
+            <img src="movil-dispositivos.png" width="390" height="844" loading="lazy" alt="Lista de dispositivos de MiRed en móvil" />
+            <figcaption>Dispositivos</figcaption>
+          </figure>
+          <figure>
+            <img src="movil-salud.png" width="390" height="844" loading="lazy" alt="Salud de la red de MiRed en móvil" />
+            <figcaption>Salud</figcaption>
+          </figure>
+          <figure>
+            <img src="movil-mapa.png" width="390" height="844" loading="lazy" alt="Mapa visual de MiRed en móvil" />
+            <figcaption>Mapa</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="como">
+      <div class="wrap">
+        <span class="kicker">Cómo funciona</span>
+        <h2>De cero a ver tu red en un minuto</h2>
+        <p class="sub">Un ejecutable, un archivo .bat y el navegador que ya tienes. Nada que instalar aparte.</p>
+
+        <div class="steps">
+          <div class="step">
+            <h3>Descarga y descomprime</h3>
+            <p>Baja <code>MiRed-windows-x64.zip</code> desde la última versión y extrae la carpeta donde quieras.</p>
+          </div>
+          <div class="step">
+            <h3>Abre <code>iniciar-mired.bat</code></h3>
+            <p>Se inicia el motor y se abre MiRed en tu navegador en <code>http://127.0.0.1:18082</code>.</p>
+          </div>
+          <div class="step">
+            <h3>Pulsa «Escanear ahora»</h3>
+            <p>En unos segundos verás los dispositivos del mapa y de la lista, con su IP, MAC y fabricante.</p>
+          </div>
+          <div class="step">
+            <h3>Reconoce y revisa</h3>
+            <p>Marca lo que conoces, mira las alertas y entra en Salud para ver la puntuación y los consejos.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <span class="tag">Desde el móvil</span>
+            <h3>Usa MiRed en el sofá con Tailscale Serve</h3>
+            <p>MiRed solo escucha en tu propio PC (127.0.0.1), así que no queda expuesto a la red Wi-Fi. Para usarlo desde el móvil sin abrir puertos ni tocar el router, usa Tailscale:</p>
+            <ol>
+              <li>Instala <strong>Tailscale</strong> en el PC y en el móvil e inicia sesión con la misma cuenta.</li>
+              <li>En el PC, ejecuta <code>tailscale serve --bg 18082</code>.</li>
+              <li>Abre en el móvil la dirección HTTPS de tu equipo que te muestra <code>tailscale serve status</code>.</li>
+              <li>En Chrome o Safari, usa <strong>«Añadir a la pantalla de inicio»</strong>: MiRed es una PWA instalable.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <span class="tag amber">Límites honestos</span>
+            <h3>Lo que MiRed no hace</h3>
+            <p>No hay app para Android ni iPhone en una tienda: se usa como PWA desde el navegador (y funciona muy bien así).</p>
+            <p>Tampoco tiene icono en la bandeja de Windows: si activas el arranque automático, se inicia en segundo plano con <code>scripts/iniciar-oculto.ps1</code> y se cierra desde el Administrador de tareas o con el script para desactivarlo.</p>
+            <p>Y no «hackea» nada: no intenta entrar en dispositivos ajenos, no rompe contraseñas ni hace ataques. Solo lee lo que tu propia red deja ver.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGURIDAD -->
+    <section id="seguridad">
+      <div class="wrap">
+        <span class="kicker">Privacidad y seguridad</span>
+        <h2>Tus datos no salen de tu casa</h2>
+        <p class="sub">MiRed está hecho para que la información de tu red se quede en tu equipo. Esto es exactamente lo que ocurre con tus datos.</p>
+
+        <div class="safe-grid">
+          <div class="safe-list">
+            <div class="safe-item">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              <div><h4>Sin cuentas, sin nube, sin telemetría</h4><p>No hay registro, ni correo, ni servidor nuestro. MiRed no manda estadísticas de uso a ninguna parte.</p></div>
+            </div>
+            <div class="safe-item">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              <div><h4>Solo escucha en 127.0.0.1</h4><p>El servidor de MiRed no acepta conexiones de otros equipos por sí solo. Para verlo desde el móvil hay que montar Tailscale Serve a propósito.</p></div>
+            </div>
+            <div class="safe-item">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              <div><h4>Todo en un archivo SQLite local</h4><p>Dispositivos, alertas e historial viven en <code>datos/mired.db</code>, dentro de la carpeta de MiRed. Bórralo y no queda rastro.</p></div>
+            </div>
+            <div class="safe-item">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              <div><h4>Copias de seguridad sin secretos</h4><p>La copia incluye tus dispositivos y ajustes (reconocimiento, nombres, notas e invitados), pero nunca la URL de tu webhook ni tu historial. Si la restauras, el webhook actual no se toca.</p></div>
+            </div>
+            <div class="safe-item">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              <div><h4>Escaneo de puertos solo sobre lo tuyo</h4><p>Solo se ofrece en dispositivos de confianza, se pide confirmación y se limita a unos pocos puertos habituales. Si dudas de un equipo, no lo escanees.</p></div>
+            </div>
+            <div class="safe-item honest">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01" /><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
+              <div><h4>Las únicas conexiones externas que hace</h4><p>Para medir tu conexión, MiRed consulta <code>ipify.org</code> (tu IP pública), descarga y sube datos de prueba con <code>speed.cloudflare.com</code> si pulsas «Medir velocidad», y envía el aviso a tu webhook de Discord si lo configuras. Nada más.</p></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Cómo se conecta todo</h3>
+            <p>Esta es la arquitectura real, sin cajas misteriosas:</p>
+            <div class="net-diagram" aria-label="Diagrama de la arquitectura de MiRed">
+<b>Tu navegador</b> (PC o móvil)
+   │  HTTP + SSE
+   ▼
+<b>MiRed</b> · <em>127.0.0.1:18082</em>
+   ├── <b>motor de escaneo</b> → ping + tabla ARP de tu subred
+   ├── <b>SQLite</b> → datos/mired.db
+   ├── <b>notificaciones</b> → Windows
+   └── <b>webhook</b> (opcional) → Discord
+<b>Móvil</b> (opcional)
+   └── Tailscale Serve (HTTPS) ──▶ 127.0.0.1:18082
+            </div>
+            <p style="margin-top: 14px">Código fuente abierto bajo licencia MIT. Puedes leerlo, compilarlo tú mismo o auditarlo en <a href="https://github.com/mayoraldaniel301/MiRed" style="color: var(--cyan); text-decoration: underline; text-underline-offset: 3px">github.com/mayoraldaniel301/MiRed</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCARGAR -->
+    <section id="descargar">
+      <div class="wrap">
+        <span class="kicker">Descargar</span>
+        <h2>Llévatelo a tu PC</h2>
+        <p class="sub">GitHub es el único sitio desde donde se publica MiRed. El release incluye el ZIP portable y el ejecutable suelto.</p>
+
+        <div class="download">
+          <div class="dl-main">
+            <span class="tag">Última versión · v0.1.0</span>
+            <h3>MiRed para Windows</h3>
+            <p>Escáner de red Wi-Fi local, con interfaz web incluida. No necesita instalador ni permisos de administrador para funcionar.</p>
+            <a class="btn btn-primary" href="https://github.com/mayoraldaniel301/MiRed/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" /></svg>
+              Descargar MiRed-windows-x64.zip
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/mayoraldaniel301/MiRed">Ver el código</a>
+            <ul class="checks">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> ZIP portable: descomprimir y ejecutar <code>iniciar-mired.bat</code></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Incluye la interfaz web: no hay que instalar Node ni nada más</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Arranque automático con Windows opcional, con un clic</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Código abierto (MIT) y compilable con <code>cargo build --release</code></li>
+            </ul>
+          </div>
+          <div class="dl-side">
+            <div class="req">
+              <h4>Requisitos</h4>
+              <ul>
+                <li>Windows 10 u 11 de 64 bits</li>
+                <li>Un navegador moderno (Edge, Chrome, Firefox)</li>
+                <li>Red local por Wi-Fi o cable en el mismo PC</li>
+                <li>Opcional: Tailscale en PC y móvil para verlo desde el teléfono</li>
+                <li>Opcional: un webhook de Discord para recibir alertas</li>
+              </ul>
+            </div>
+            <div class="req">
+              <h4>Primer arranque</h4>
+              <ul>
+                <li>Windows puede pedir confirmación del firewall: MiRed solo escucha en local, puedes denegar el acceso público sin problema.</li>
+                <li>Si Windows SmartScreen avisa de un ejecutable sin firmar, es normal en proyectos independientes: el código está a la vista.</li>
+                <li>Los datos se guardan en <code>datos/</code>, junto al ejecutable.</li>
+              </ul>
+            </div>
+            <div class="req">
+              <h4>¿Algo no funciona?</h4>
+              <ul>
+                <li>Revisa la <a href="https://github.com/mayoraldaniel301/MiRed/blob/main/docs/PREGUNTAS-FRECUENTES.md" style="color: var(--cyan)">guía de preguntas frecuentes</a> y abre un <a href="https://github.com/mayoraldaniel301/MiRed/issues" style="color: var(--cyan)">issue en GitHub</a>.</li>
+                <li>Para problemas de seguridad, sigue <a href="https://github.com/mayoraldaniel301/MiRed/blob/main/SECURITY.md" style="color: var(--cyan)">SECURITY.md</a>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <span class="kicker">Preguntas frecuentes</span>
+        <h2>Preguntas honestas, respuestas honestas</h2>
+        <p class="sub">Si algo no está aquí, pregunta en GitHub. No hay letra pequeña.</p>
+
+        <div class="faq">
+          <details open>
+            <summary>¿MiRed envía mis datos a algún servidor?</summary>
+            <p>No. Dispositivos, alertas e historial se guardan en un archivo SQLite dentro de tu PC. No hay cuentas, ni nube, ni telemetría. Las únicas conexiones a internet son las que se explican abajo y solo ocurren cuando corresponden.</p>
+          </details>
+          <details>
+            <summary>¿Funciona en Windows, macOS o Linux?</summary>
+            <p>El release oficial es para <strong>Windows 10 y 11 de 64 bits</strong>: el escaneo usa herramientas nativas de Windows (ping y la tabla ARP). El código es Rust y la interfaz web; compilarlo para otros sistemas puede requerir adaptar esa parte, y no está probado ni soportado en esta versión.</p>
+          </details>
+          <details>
+            <summary>¿Hay app para Android o iPhone?</summary>
+            <p>No hay APK ni app en tiendas: en esta versión no se distribuye una app nativa. La interfaz de MiRed es una <strong>PWA instalable</strong>: se abre en el navegador del móvil y se añade a la pantalla de inicio. Para llegar a ella de forma segura desde el móvil se usa Tailscale Serve, porque MiRed solo escucha en el propio PC.</p>
+          </details>
+          <details>
+            <summary>¿Por qué no veo un icono en la bandeja de Windows?</summary>
+            <p>Porque no lo hay en la v0.1.0. El inicio automático con Windows funciona (abre MiRed en segundo plano y enciende el servidor local), pero para cerrarlo se usa el Administrador de tareas o el script <code>desactivar-inicio-automatico.bat</code>. Está anotado como mejora futura.</p>
+          </details>
+          <details>
+            <summary>¿MiRed sirve para «entrar» en otros dispositivos o también para vigilar a alguien?</summary>
+            <p>No. MiRed es una herramienta para administrar <strong>tu propia red</strong>: lee los dispositivos que tu router ya anuncia y mide la calidad de tu conexión. No descifra contraseñas, no accede a otros equipos ni a sus archivos. Usarlo para vigilar a personas sin su permiso no es su propósito y queda fuera de lo que la herramienta puede hacer.</p>
+          </details>
+          <details>
+            <summary>¿El escaneo de puertos es peligroso?</summary>
+            <p>El escaneo de puertos se limita a <strong>dispositivos que tú marcaste como de confianza</strong>, solo se ejecuta si lo pides y tras una confirmación explícita, y comprueba unos pocos puertos habituales con una conexión normal. No se ofrece en dispositivos desconocidos ni sospechosos. Escanear equipos que no son tuyos puede ser ilegal en tu país: no lo hagas.</p>
+          </details>
+          <details>
+            <summary>¿Qué se envía a internet exactamente?</summary>
+            <p>Para la salud de tu red: consulta tu IP pública a <code>ipify.org</code> y hace pings a <code>1.1.1.1</code> (Cloudflare). Para el test de velocidad (solo si lo pulsas): descarga 10 MB y sube 3 MB a <code>speed.cloudflare.com</code>. Para las alertas: si configuras un webhook, manda un mensaje a esa URL de Discord. Nada de eso identifica a tu red más allá de lo normal para cualquier conexión a internet.</p>
+          </details>
+          <details>
+            <summary>¿Necesito instalar algo más?</summary>
+            <p>No. El ZIP incluye el ejecutable y la interfaz web ya compilada. Solo necesitas un navegador. Si quieres usar MiRed desde el móvil, Tailscale es opcional y gratuito para uso personal.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se desinstala?</summary>
+            <p>Borra la carpeta que extrajiste. Si activaste el inicio automático, ejecuta antes <code>desactivar-inicio-automatico.bat</code>. No se escriben archivos en el registro ni en otras carpetas del sistema.</p>
+          </details>
+          <details>
+            <summary>¿Por qué el Wi-Fi dice «DIGIFIBRA-PLUS-…» en las capturas?</summary>
+            <p>Las capturas están hechas con un conjunto de datos de demostración (<code>--sembrar-demo</code>) para mostrar la app con datos realistas sin publicar la red de nadie. Los nombres de red y dispositivos que ves en la landing son inventados; las capturas de la app son reales, tomadas con MiRed en marcha.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-brand">
+        <svg width="26" height="26" viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" /><stop offset="1" stop-color="#a78bfa" /></linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="#0a1024" />
+          <g fill="none" stroke="url(#lg-foot)" stroke-linecap="round">
+            <circle cx="256" cy="256" r="150" stroke-opacity="0.35" stroke-width="10" stroke-dasharray="3 26" />
+            <path d="M148 232a152 152 0 0 1 216 0" stroke-width="30" />
+            <path d="M186 284a98 98 0 0 1 140 0" stroke-width="30" />
+          </g>
+          <circle cx="256" cy="342" r="34" fill="url(#lg-foot)" />
+        </svg>
+        MiRed <span style="font-weight: 400; color: var(--muted)">· v0.1.0 · MIT</span>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <a href="#funciones">Funciones</a>
+        <a href="#seguridad">Seguridad</a>
+        <a href="#descargar">Descargar</a>
+        <a href="https://github.com/mayoraldaniel301/MiRed">GitHub</a>
+        <a href="https://github.com/mayoraldaniel301/MiRed/releases/latest">Releases</a>
+      </nav>
+      <p style="margin: 0">Hecho para mirar tu propia red. Tus datos se quedan en tu PC.</p>
+    </div>
+  </footer>
+</body>
+</html>

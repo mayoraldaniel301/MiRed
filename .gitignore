@@ -1,0 +1,13 @@
+/target
+/frontend/node_modules
+/frontend/dist
+/frontend/tsconfig.tsbuildinfo
+/datos
+*.db
+*.db-wal
+*.db-shm
+*.log
+/dist
+*.zip
+/tmp
+.DS_Store
