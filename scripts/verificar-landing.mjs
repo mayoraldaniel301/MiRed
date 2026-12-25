@@ -39,8 +39,11 @@ if (!html.includes('movil-inicio.png') || !html.includes('escritorio-inicio.png'
 if (!html.includes('escritorio-wifi.png') || !html.includes('movil-wifi.png')) {
   errors.push('Faltan las capturas de la vista Wi-Fi en la landing');
 }
-if (html.includes('v0.1.0')) {
-  errors.push('La landing todavía menciona la versión v0.1.0');
+if (/Última versión · v0\.1/.test(html) || /badge"><i><\/i> v0\.1/.test(html)) {
+  errors.push('La landing todavía anuncia la versión v0.1 como actual');
+}
+if (!/Última versión · v2\.0\.1/.test(html)) {
+  errors.push('La landing no anuncia la v2.0.1 como última versión');
 }
 
 if (errors.length) {

@@ -88,6 +88,16 @@ Todas las capturas están hechas con MiRed en marcha sobre un conjunto de datos 
 
 El ZIP incluye el ejecutable y la interfaz; no necesitas instalar Rust, Node ni nada más.
 
+### Si ya tenías MiRed abierto (v2.0.1)
+
+Abrir una versión nueva con una anterior en marcha ya no da el error de puerto ocupado (10048):
+
+- **Misma versión o una más nueva abierta**: MiRed no arranca otra copia, lo dice y abre el panel de la que ya funciona.
+- **Versión anterior abierta (por ejemplo la v0.1.0)**: le pide que se cierre; si no tiene cierre ordenado, comprueba que el proceso del puerto sea `mired.exe` y lo termina. Luego arranca esta versión, lo explica en pantalla y abre el panel. Si tenías el panel abierto, recárgalo.
+- **Puerto ocupado por otro programa**: no se cierra nada; se muestra el nombre y el PID del programa y se sugiere `mired --port 18083`.
+
+Con `--oculto` (inicio automático) no se abre el navegador, pero se aplica la misma lógica.
+
 ### Desde el móvil, con Tailscale Serve
 
 MiRed solo escucha en `127.0.0.1`, así que no queda expuesto a tu red Wi-Fi. Para usarlo desde el móvil sin abrir puertos en el router:
@@ -171,7 +181,7 @@ cargo test
 node scripts\verificar-landing.mjs
 ```
 
-Los tests cubren, entre otras cosas: clasificación y normalización de dispositivos, fabricantes OUI, cálculo de salud y banda de velocidad, generación y resolución de alertas (incluido el umbral de horas y el modo invitado), copia de seguridad sin webhook y restauración, exportación CSV, saneado de nombre en onboarding y ajustes. De la v2.0: lectura de `netsh wlan` en español e inglés (interfaz, redes, drivers), recomendación de canal en 2,4/5/6 GHz, aviso de canales DFS, detección de 6 GHz según el adaptador, valoración de la señal, notas de saturación, almacenamiento de mediciones y datos de demostración.
+Los tests cubren, entre otras cosas: clasificación y normalización de dispositivos, fabricantes OUI, cálculo de salud y banda de velocidad, generación y resolución de alertas (incluido el umbral de horas y el modo invitado), copia de seguridad sin webhook y restauración, exportación CSV, saneado de nombre en onboarding y ajustes. De la v2.0: lectura de `netsh wlan` en español e inglés (interfaz, redes, drivers), recomendación de canal en 2,4/5/6 GHz, aviso de canales DFS, detección de 6 GHz según el adaptador, valoración de la señal, notas de saturación, almacenamiento de mediciones y datos de demostración. De la v2.0.1: lectura de la versión en `/api/status`, comparación de versiones y detección del proceso que escucha en el puerto a partir de `netstat` y `tasklist`.
 
 ## Estructura del proyecto
 
@@ -179,6 +189,7 @@ Los tests cubren, entre otras cosas: clasificación y normalización de disposit
 MiRed/
 ├─ src/                 Motor en Rust (axum)
 │  ├─ main.rs           CLI, arranque y resumen diario
+│  ├─ instance.rs       Detecta y cierra una instancia anterior en el mismo puerto (v2.0.1)
 │  ├─ api.rs            Rutas HTTP, SSE y estado compartido
 │  ├─ net.rs            Detección de red, ping y tabla ARP
 │  ├─ db.rs             SQLite (esquema y consultas)
@@ -209,6 +220,7 @@ Todo lo que hace la interfaz se puede usar desde `http://127.0.0.1:18082/api`:
 | Método y ruta | Uso |
 | --- | --- |
 | `GET /api/status` | Estado general, contadores e información de red. |
+| `POST /api/shutdown` | Cierra MiRed de forma ordenada (lo usa una versión nueva al reemplazar una anterior). |
 | `GET /api/network` | Datos de la red actual (SSID, IP, puerta de enlace, subred). |
 | `POST /api/onboarding` | Guarda el nombre del usuario y cierra la bienvenida. |
 | `PATCH /api/settings` | Ajustes: umbral de horas, invitados, webhook, sonido, velocidad. |

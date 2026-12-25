@@ -139,6 +139,10 @@ Solo resta puntos lo que se mide: latencia, pérdida, proporción de dispositivo
 
 El historial guarda lo visto antes. Los dispositivos que ya no aparecen pasan a «desconectado»; los de confianza pueden generar el aviso de desaparecido. Puedes ajustar el umbral en Ajustes.
 
+### Al abrir MiRed con una versión anterior abierta salía el error 10048 (puerto ocupado). ¿Está arreglado?
+
+Sí, desde la v2.0.1. MiRed mira si el puerto 18082 ya está ocupado por otro MiRed. Si es la misma versión o una más nueva, no arranca otra copia: lo dice y abre el panel que ya está en marcha. Si es más antigua (como la v0.1.0), le pide un cierre ordenado y, si no lo tiene, comprueba que el proceso del puerto sea `mired.exe` y lo termina; después arranca la versión nueva y lo explica. Si el puerto lo ocupa otro programa, no se cierra nada: se muestra su nombre y el PID, y se sugiere `mired --port 18083`.
+
 ### ¿Cómo lo desinstalo del todo?
 
 Desactiva el inicio automático si lo activaste, borra la carpeta que extrajiste y listo. No se escribe nada en el registro ni en otras carpetas del sistema.

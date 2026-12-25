@@ -916,6 +916,16 @@ async fn wifi_measurement_delete(State(st): State<Arc<AppState>>, Path(id): Path
     Ok(Json(json!({ "ok": true })))
 }
 
+// ---------- handlers: shutdown (lo usa una versión nueva para cerrar una anterior) ----------
+
+async fn shutdown() -> Json<Value> {
+    tokio::spawn(async {
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        std::process::exit(0);
+    });
+    Json(json!({ "ok": true, "message": "MiRed se está cerrando." }))
+}
+
 // ---------- handlers: exports ----------
 
 fn iso(ts: i64) -> String {
@@ -1129,6 +1139,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/wifi/measure", post(wifi_measure))
         .route("/wifi/measurements", get(wifi_measurements))
         .route("/wifi/measurements/{id}", delete(wifi_measurement_delete))
+        .route("/shutdown", post(shutdown))
         .route("/events", get(events_stream));
 
     let dist = state.root_dir.join("frontend").join("dist");

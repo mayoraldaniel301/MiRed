@@ -49,7 +49,7 @@
   <main id="top">
     <!-- HERO -->
     <div class="hero wrap">
-      <div class="badge"><i></i> v2.0 · Windows 10 y 11 · Gratis y de código abierto</div>
+      <div class="badge"><i></i> v2.0.1 · Windows 10 y 11 · Gratis y de código abierto</div>
       <h1>Mira quién está en tu Wi-Fi.<br /><span class="grad">Sin nube. Sin cuentas. Sin telemetría.</span></h1>
       <p class="lead">MiRed escanea tu red local, reconoce cada dispositivo, te avisa cuando aparece alguien raro, te dice con datos reales cómo está tu conexión y te ayuda a mejorar tu Wi-Fi. Todo se queda en tu PC.</p>
       <div class="hero-cta">
@@ -384,7 +384,7 @@
 
         <div class="download">
           <div class="dl-main">
-            <span class="tag">Última versión · v2.0</span>
+            <span class="tag">Última versión · v2.0.1</span>
             <h3>MiRed para Windows</h3>
             <p>Escáner de red Wi-Fi local y análisis para mejorar tu Wi-Fi, con interfaz web incluida. No necesita instalador ni permisos de administrador para funcionar.</p>
             <a class="btn btn-primary" href="https://github.com/mayoraldaniel301/MiRed/releases/latest">
@@ -396,6 +396,7 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> ZIP portable: descomprimir y ejecutar <code>iniciar-mired.bat</code></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Incluye la interfaz web: no hay que instalar Node ni nada más</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Novedad v2.0: análisis de canales, bandas, ubicación del router, saturación y antes/después</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Arreglo v2.0.1: si ya tenías MiRed abierto (v0.1.0 o anterior), lo detecta y abre el panel o reemplaza la copia antigua sin error de puerto</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Arranque automático con Windows opcional, con un clic</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Código abierto (MIT) y compilable con <code>cargo build --release</code></li>
             </ul>
@@ -460,6 +461,10 @@
             <p>No hay APK ni app en tiendas: en esta versión no se distribuye una app nativa. La interfaz de MiRed es una <strong>PWA instalable</strong>: se abre en el navegador del móvil y se añade a la pantalla de inicio. Para llegar a ella de forma segura desde el móvil se usa Tailscale Serve, porque MiRed solo escucha en el propio PC.</p>
           </details>
           <details>
+            <summary>¿Qué pasa si abro la versión nueva con una anterior ya abierta?</summary>
+            <p>No sale el error de puerto ocupado (10048). Si la copia abierta es igual o más nueva, MiRed no arranca otra: lo dice y abre el panel que ya funciona. Si es más antigua (por ejemplo la v0.1.0), le pide que se cierre y, si no puede, termina ese proceso <code>mired.exe</code> (solo ese), arranca la versión nueva y lo explica. Si el puerto lo ocupa otro programa, no se cierra nada: se muestra su nombre y se sugiere <code>mired --port 18083</code>.</p>
+          </details>
+          <details>
             <summary>¿Por qué no veo un icono en la bandeja de Windows?</summary>
             <p>Porque no lo hay en la v2.0. El inicio automático con Windows funciona (abre MiRed en segundo plano y enciende el servidor local), pero para cerrarlo se usa el Administrador de tareas o el script <code>desactivar-inicio-automatico.bat</code>. Está anotado como mejora futura.</p>
           </details>
@@ -507,7 +512,7 @@
           </g>
           <circle cx="256" cy="342" r="34" fill="url(#lg-foot)" />
         </svg>
-        MiRed <span style="font-weight: 400; color: var(--muted)">· v2.0 · MIT</span>
+        MiRed <span style="font-weight: 400; color: var(--muted)">· v2.0.1 · MIT</span>
       </div>
       <nav aria-label="Enlaces del pie">
         <a href="#funciones">Funciones</a>

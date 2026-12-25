@@ -1,5 +1,23 @@
 # Registro de cambios
 
+## v2.0.1 — 2026-12-25
+
+Arreglo: abrir MiRed con una instancia anterior ya abierta (por ejemplo la v0.1.0) ya no falla con el error de puerto ocupado (10048).
+
+### Arreglado
+
+- **Detección de instancia abierta**: al arrancar, si el puerto 18082 está ocupado, MiRed consulta `GET /api/status` para saber si responde otro MiRed y qué versión es.
+- **Misma versión o más nueva**: no arranca otra copia; muestra un mensaje claro y abre el panel en el navegador (salvo con `--oculto`, que no abre nada).
+- **Versión anterior (v0.1.0 o v2.0.0)**: pide el cierre ordenado con `POST /api/shutdown`; si la anterior no tiene esa ruta (v0.1.0), comprueba que el proceso que ocupa el puerto sea `mired.exe` y lo termina para dejar el paso libre. Después arranca, explica lo ocurrido y abre el panel. Si no se puede cerrar, lo dice y sugiere el Administrador de tareas o `--port`.
+- **Puerto ocupado por otro programa**: no se toca; se muestra el nombre y el PID del programa y se sugiere `mired --port <otro>`.
+- **Instancia anterior colgada** (no responde a `/api/status` pero el proceso es `mired.exe`): se termina y se arranca esta.
+- `POST /api/shutdown` (nuevo): cierra MiRed de forma ordenada; solo escucha en `127.0.0.1`.
+- El service worker pasa a la caché `mired-v2` para no servir restos de la versión anterior.
+
+### Notas
+
+- La terminación de la instancia antigua usa `taskkill` y solo actúa sobre procesos llamados `mired.exe`. No cierra ningún otro programa.
+
 ## v2.0.0 — 2026-12-25
 
 Nueva sección **Wi-Fi** para mejorar la red de casa con datos reales y consejos honestos.

@@ -6,7 +6,8 @@ MiRed es una herramienta local para mirar **tu propia red**. Esta guía explica 
 
 | Versión | Soporte |
 | ------- | ------- |
-| 2.0.x   | Sí      |
+| 2.0.1   | Sí      |
+| 2.0.0   | Sí      |
 | 0.1.x   | Sin soporte |
 
 ## Cómo informar de una vulnerabilidad

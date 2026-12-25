@@ -4,6 +4,7 @@ pub mod backup;
 pub mod db;
 pub mod demo;
 pub mod health;
+pub mod instance;
 pub mod models;
 pub mod net;
 pub mod notify;
