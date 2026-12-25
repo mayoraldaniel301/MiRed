@@ -16,7 +16,7 @@ Todo se queda en tu PC.
 ![Rust](https://img.shields.io/badge/Rust-1.75%2B-f97316?logo=rust&logoColor=white)
 ![React + TypeScript](https://img.shields.io/badge/React%2018%20%2B%20TypeScript-5-3178c6?logo=typescript&logoColor=white)
 
-[Descargar](https://github.com/mayoraldaniel301/MiRed/releases/latest) · [Web](https://mired-51d.pages.dev) · [Landing](landing/index.html) · [Preguntas frecuentes](docs/PREGUNTAS-FRECUENTES.md) · [Cambios](CHANGELOG.md) · [Seguridad](SECURITY.md)
+[Descargar](https://github.com/mayoraldaniel301/MiRed/releases/latest) · [Vídeo](https://mired-51d.pages.dev/#video) · [Web](https://mired-51d.pages.dev) · [Landing](landing/index.html) · [Preguntas frecuentes](docs/PREGUNTAS-FRECUENTES.md) · [Cambios](CHANGELOG.md) · [Seguridad](SECURITY.md)
 
 </div>
 
