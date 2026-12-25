@@ -26,7 +26,7 @@ for (const ref of attrs) {
   }
 }
 
-const required = ['#descargar', '#funciones', '#como', '#seguridad', '#faq'];
+const required = ['#descargar', '#funciones', '#wifi', '#como', '#seguridad', '#faq'];
 for (const r of required) {
   if (!ids.has(r.slice(1))) errors.push(`Falta la sección ${r}`);
 }
@@ -35,6 +35,12 @@ if (!html.includes('https://github.com/mayoraldaniel301/MiRed/releases/latest'))
 }
 if (!html.includes('movil-inicio.png') || !html.includes('escritorio-inicio.png')) {
   errors.push('Faltan capturas reales en la landing');
+}
+if (!html.includes('escritorio-wifi.png') || !html.includes('movil-wifi.png')) {
+  errors.push('Faltan las capturas de la vista Wi-Fi en la landing');
+}
+if (html.includes('v0.1.0')) {
+  errors.push('La landing todavía menciona la versión v0.1.0');
 }
 
 if (errors.length) {

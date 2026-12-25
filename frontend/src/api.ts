@@ -28,6 +28,9 @@ export const api = {
       body: JSON.stringify(body),
     }).then((r) => parse<T>(r));
   },
+  delete<T>(path: string): Promise<T> {
+    return fetch(path, { method: 'DELETE' }).then((r) => parse<T>(r));
+  },
 };
 
 export function errorMessage(e: unknown): string {

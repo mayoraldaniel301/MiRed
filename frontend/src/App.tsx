@@ -8,6 +8,7 @@ import { DevicesView } from './components/DevicesView';
 import { DeviceDrawer } from './components/DeviceDrawer';
 import { HistoryView } from './components/HistoryView';
 import { HealthView } from './components/HealthView';
+import { WifiView } from './components/WifiView';
 import { SettingsView } from './components/SettingsView';
 import { AlertRow } from './components/AlertRow';
 
@@ -16,6 +17,7 @@ const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'dispositivos', label: 'Dispositivos', icon: 'devices' },
   { id: 'historial', label: 'Historial', icon: 'history' },
   { id: 'salud', label: 'Salud', icon: 'health' },
+  { id: 'wifi', label: 'Wi-Fi', icon: 'wifi' },
   { id: 'ajustes', label: 'Ajustes', icon: 'settings' },
 ];
 const TAB_IDS: string[] = TABS.map((t) => t.id);
@@ -324,6 +326,7 @@ export default function App() {
           )}
           {tab === 'historial' && <HistoryView now={now} />}
           {tab === 'salud' && <HealthView health={health} loading={healthLoading} onRefresh={() => void refreshHealth()} />}
+          {tab === 'wifi' && <WifiView notify={pushToast} />}
           {tab === 'ajustes' && (
             <SettingsView
               status={status}

@@ -144,5 +144,16 @@ pub fn seed(db: &Db) {
     db.record_scan(now - 3_600, now - 3_580, 8, 8, 0);
     db.record_scan(now - 20, now - 18, 8, 8, 0);
     let _ = floor_hour(now);
+
+    // Wi-Fi v2.0: mediciones de ejemplo (antes / después) para capturas y pruebas visuales.
+    if db.list_wifi_measurements(1).is_empty() {
+        for mut m in crate::wifi::demo_measurements() {
+            m.id = db.add_wifi_measurement(&m);
+        }
+    }
+    if let Ok(bl) = serde_json::to_string(&crate::wifi::demo_bufferbloat()) {
+        db.meta_set("bufferbloat", &bl);
+    }
+
     db.meta_set("demo_seeded", "1");
 }

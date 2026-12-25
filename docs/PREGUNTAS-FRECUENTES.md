@@ -39,11 +39,41 @@ Configura un webhook de Discord en Ajustes (Canal → Integraciones → Webhooks
 
 Se crea una tarea en tu usuario que lanza MiRed en segundo plano al iniciar sesión (sin ventana ni navegador). Para desactivarlo, ejecuta `desactivar-inicio-automatico.bat`.
 
+## Mejorar el Wi-Fi (v2.0)
+
+### ¿MiRed cambia la configuración de mi router o me sube la velocidad?
+
+No. MiRed no toca el router: te dice qué canal, banda o ancho conviene poner según lo que mide, y el cambio lo haces tú desde el panel del router. Cambiar de canal o de banda reduce interferencias y cortes si los hay, pero no sube la velocidad que contrataste ni arregla una señal que no llega.
+
+### ¿Cómo elige el mejor canal?
+
+Lee con `netsh wlan` las redes que Windows ve cerca y, si el router las anuncia, su uso del canal y sus estaciones. Con eso estima cuánta interferencia tiene cada canal (por solapamiento y por señal) y recomienda canal y ancho. En 5 GHz evita los canales radar (DFS) cuando puede. Es una estimación, no una medición del espectro: si Windows solo muestra tu red, MiRed te lo dice y no inventa. Windows refresca la lista de redes cada cierto tiempo; si acabas de abrir MiRed, espera unos segundos y pulsa «Analizar» otra vez.
+
+### ¿Por qué no veo el ancho de canal actual?
+
+Windows no lo expone en la mayoría de equipos con `netsh wlan`. Si tu controlador lo da, se muestra; si no, MiRed lo dice y te recomienda uno (20 MHz en 2,4 GHz; 80 MHz en 5 GHz). Para ver el actual, mira el panel de tu router.
+
+### ¿Puedo saber qué dispositivo me está gastando el ancho de banda?
+
+No directamente: tu router no le cuenta a MiRed cuánto gasta cada aparato. Lo que sí mide es si la línea se atasca con carga (saturación o bufferbloat): descarga 60 MB de prueba midiendo la latencia antes y durante la descarga, y da una nota de A a F. Los aparatos que aparecen como candidatos (TV, consolas, PCs) lo son por su tipo, no por tráfico medido.
+
+### ¿Qué significa la nota de saturación?
+
+A: la latencia casi no cambia con la línea ocupada. B: sube algo. C: se nota en videollamadas o juegos con carga. D y F: la red va a saltos cuando alguien descarga o ve vídeo. Si tu router tiene «QoS», «SQM» o control de congestión, actívalo. La latencia contra la que se compara se mide en el mismo test.
+
+### ¿Cómo uso «Antes y después»?
+
+Pulsa «Medir ahora» (descarga 60 MB y sube 3 MB; unos 15 s). Cambia el canal o la banda en el router, espera a que el PC se reconecte y vuelve a pulsar «Medir ahora». En «Antes y después» elige las dos mediciones y verás el cambio en velocidad, latencia, saturación, pérdida, señal y uso del canal. Una sola medición puede variar por la hora o por lo que usen otros en casa: repite la comparación si quieres fiarte del resultado.
+
+### ¿Puedo analizar 6 GHz?
+
+Solo si tu adaptador y tu router son Wi-Fi 6E o Wi-Fi 7. MiRed muestra la banda de 6 GHz cuando el adaptador la admite (lo lee de `netsh wlan show drivers`) o cuando Windows ve redes en esa banda. Si no aparece, lo dice claramente. En modo demostración (`--sembrar-demo`) las mediciones están desactivadas para no mezclar datos reales con los de ejemplo.
+
 ## Móvil
 
 ### ¿Hay app para Android o iPhone? ¿Y un APK?
 
-No. En la v0.1.0 no hay app nativa ni APK: no se dispone de firma ni de SDK de Android en este proyecto. La interfaz es una **PWA instalable**: se abre en el navegador y se añade a la pantalla de inicio.
+No. En la v2.0 no hay app nativa ni APK: no se dispone de firma ni de SDK de Android en este proyecto. La interfaz es una **PWA instalable**: se abre en el navegador y se añade a la pantalla de inicio.
 
 ### ¿Cómo lo uso desde el móvil?
 
@@ -66,8 +96,10 @@ No. Dispositivos, alertas e historial viven en `datos/mired.db` en tu PC. No hay
 
 - `ipify.org`: consultar tu IP pública para mostrarla en Salud.
 - `1.1.1.1`: pings para medir la latencia a internet.
-- `speed.cloudflare.com`: solo si pulsas «Medir velocidad».
+- `speed.cloudflare.com`: solo si pulsas «Medir velocidad», «Medir ahora» o «Medir saturación» (hasta 60 MB de bajada y 3 MB de subida).
 - Tu webhook de Discord, solo si lo configuras.
+
+El análisis de canales y bandas no usa internet: lee lo que Windows ve de tu Wi-Fi.
 
 ### ¿Qué lleva la copia de seguridad?
 

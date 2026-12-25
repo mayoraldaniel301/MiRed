@@ -10,11 +10,12 @@ use crate::notify;
 use crate::now_ts;
 use crate::stats;
 use crate::webhook;
+use crate::wifi::{self, Bufferbloat};
 use axum::extract::{Path, Query, State};
 use axum::http::{header, StatusCode};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::{IntoResponse, Response};
-use axum::routing::{get, patch, post};
+use axum::routing::{delete, get, patch, post};
 use axum::{Json, Router};
 use chrono::DateTime;
 use serde::Deserialize;
@@ -788,6 +789,133 @@ async fn security(State(st): State<Arc<AppState>>) -> Result<Json<Value>, ApiErr
     })))
 }
 
+// ---------- handlers: wifi (v2.0) ----------
+
+fn is_demo(st: &AppState) -> bool {
+    st.db.meta_get("demo_seeded").is_some()
+}
+
+fn stored_bufferbloat(st: &AppState) -> Option<Bufferbloat> {
+    st.db.meta_get("bufferbloat").and_then(|s| serde_json::from_str::<Bufferbloat>(&s).ok())
+}
+
+fn kind_text(k: &str) -> &'static str {
+    match k {
+        "tv" => "TV",
+        "consola" => "Consola",
+        "pc" => "PC",
+        "movil" => "Móvil",
+        "router" => "Router",
+        "impresora" => "Impresora",
+        _ => "Otro",
+    }
+}
+
+fn wifi_response(st: &AppState, mut report: wifi::WifiReport, demo: bool) -> Value {
+    let bloat = if demo { Some(wifi::demo_bufferbloat()) } else { stored_bufferbloat(st) };
+    report.tips = wifi::tips_for(&report, bloat.as_ref());
+    let own = report.networks.iter().find(|b| b.own);
+
+    // Candidatos a saturar: solo por tipo de aparato, nunca por tráfico medido (MiRed no ve el tráfico de cada uno).
+    let devices = st.db.list_devices();
+    let mut candidates: Vec<Value> = devices
+        .iter()
+        .filter(|d| d.online && matches!(d.kind.as_str(), "tv" | "consola" | "pc"))
+        .map(|d| json!({ "name": d.display_name(), "kind": d.kind, "kind_label": kind_text(&d.kind), "ip": d.ip }))
+        .collect();
+    candidates.truncate(6);
+
+    let measurements = st.db.list_wifi_measurements(40);
+    let report_json = serde_json::to_value(&report).unwrap_or_else(|_| json!({}));
+    json!({
+        "demo": demo,
+        "tested_at": now_ts(),
+        "report": report_json,
+        "saturation": {
+            "stations": own.and_then(|b| b.stations),
+            "utilization_pct": own.and_then(|b| b.utilization_pct),
+            "candidates": candidates,
+            "note": "MiRed no puede leer el tráfico de cada aparato desde este PC: tu router no se lo cuenta. Lo que sí mide es si la red se atasca con carga (abajo). Los aparatos de la lista son candidatos por su tipo, no porque hayan gastado más datos.",
+        },
+        "measurements": measurements,
+        "bufferbloat": bloat,
+    })
+}
+
+async fn wifi_analysis(State(st): State<Arc<AppState>>) -> Result<Json<Value>, ApiError> {
+    if is_demo(&st) {
+        return Ok(Json(wifi_response(&st, wifi::demo_report(), true)));
+    }
+    let report = tokio::task::spawn_blocking(wifi::collect_report)
+        .await
+        .map_err(|e| ApiError::internal(e.to_string()))?
+        .map_err(|e| ApiError::new(StatusCode::SERVICE_UNAVAILABLE, e))?;
+    Ok(Json(wifi_response(&st, report, false)))
+}
+
+async fn wifi_bufferbloat(State(st): State<Arc<AppState>>) -> Result<Json<Value>, ApiError> {
+    if is_demo(&st) {
+        return Ok(Json(json!({ "bufferbloat": wifi::demo_bufferbloat() })));
+    }
+    let gateway = get_network(&st, 300).await?.gateway;
+    if gateway.is_empty() {
+        return Err(ApiError::bad_request("No encontré tu router para medir la latencia. Comprueba la conexión."));
+    }
+    let bloat = tokio::task::spawn_blocking(move || wifi::bufferbloat_test(&gateway))
+        .await
+        .map_err(|e| ApiError::internal(e.to_string()))?
+        .map_err(|e| ApiError::new(StatusCode::BAD_GATEWAY, format!("La prueba de saturación falló: {e}")))?;
+    if let Ok(text) = serde_json::to_string(&bloat) {
+        st.db.meta_set("bufferbloat", &text);
+    }
+    Ok(Json(json!({ "bufferbloat": bloat })))
+}
+
+async fn wifi_measure(State(st): State<Arc<AppState>>) -> Result<Json<Value>, ApiError> {
+    if is_demo(&st) {
+        return Err(ApiError::bad_request("Estás en el modo de demostración (--sembrar-demo): no mido datos reales sobre datos de ejemplo."));
+    }
+    if st.scanning.load(Ordering::SeqCst) {
+        return Err(ApiError::bad_request("Hay un escaneo en marcha. Espera a que termine y vuelve a medir."));
+    }
+    let gateway = get_network(&st, 300).await?.gateway;
+    if gateway.is_empty() {
+        return Err(ApiError::bad_request("No encontré tu router para medir la latencia. Comprueba la conexión."));
+    }
+    let mut m = tokio::task::spawn_blocking(move || wifi::measure_now(&gateway))
+        .await
+        .map_err(|e| ApiError::internal(e.to_string()))?
+        .map_err(|e| ApiError::new(StatusCode::BAD_GATEWAY, format!("No se pudo medir: {e}")))?;
+    m.id = st.db.add_wifi_measurement(&m);
+    if let Ok(bl) = serde_json::to_string(&Bufferbloat {
+        idle_router_ms: m.router_ms,
+        loaded_router_ms: m.loaded_router_ms,
+        idle_internet_ms: m.internet_ms,
+        loaded_internet_ms: m.loaded_internet_ms,
+        added_ms: m.added_ms,
+        loss_pct: m.loss_pct,
+        grade: m.added_ms.map(|a| wifi::bloat_grade(a).0.to_string()).unwrap_or_else(|| "?".into()),
+        verdict: m.added_ms.map(|a| wifi::bloat_grade(a).1.to_string()).unwrap_or_default(),
+        down_mbps: m.down_mbps,
+        at: m.ts,
+    }) {
+        st.db.meta_set("bufferbloat", &bl);
+    }
+    emit(&st, json!({ "type": "wifi_measured", "measurement": m }));
+    Ok(Json(json!({ "measurement": m })))
+}
+
+async fn wifi_measurements(State(st): State<Arc<AppState>>) -> Json<Value> {
+    Json(json!({ "measurements": st.db.list_wifi_measurements(40) }))
+}
+
+async fn wifi_measurement_delete(State(st): State<Arc<AppState>>, Path(id): Path<i64>) -> Result<Json<Value>, ApiError> {
+    if !st.db.delete_wifi_measurement(id) {
+        return Err(ApiError::not_found("Medición no encontrada."));
+    }
+    Ok(Json(json!({ "ok": true })))
+}
+
 // ---------- handlers: exports ----------
 
 fn iso(ts: i64) -> String {
@@ -996,6 +1124,11 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/backup", get(get_backup).post(post_backup))
         .route("/autostart", get(get_autostart).post(post_autostart))
         .route("/webhook/test", post(webhook_test))
+        .route("/wifi", get(wifi_analysis))
+        .route("/wifi/bufferbloat", post(wifi_bufferbloat))
+        .route("/wifi/measure", post(wifi_measure))
+        .route("/wifi/measurements", get(wifi_measurements))
+        .route("/wifi/measurements/{id}", delete(wifi_measurement_delete))
         .route("/events", get(events_stream));
 
     let dist = state.root_dir.join("frontend").join("dist");

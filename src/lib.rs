@@ -10,6 +10,7 @@ pub mod notify;
 pub mod oui;
 pub mod stats;
 pub mod webhook;
+pub mod wifi;
 
 use std::time::{SystemTime, UNIX_EPOCH};
 

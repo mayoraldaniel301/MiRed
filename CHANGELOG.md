@@ -1,5 +1,26 @@
 # Registro de cambios
 
+## v2.0.0 — 2026-12-25
+
+Nueva sección **Wi-Fi** para mejorar la red de casa con datos reales y consejos honestos.
+
+### Añadido
+
+- **Análisis de canales y recomendación**: gráfica de ocupación por canal en 2,4, 5 y 6 GHz con las redes que Windows ve cerca y la ocupación que anuncia cada router; recomienda canal y ancho, o dice que el actual ya está bien.
+- **Bandas 2,4 / 5 / 6 GHz y ancho de canal**: disponibilidad según el adaptador y las redes visibles, mejor opción por banda y aviso cuando Windows no expone el ancho actual.
+- **Ubicación del router**: valoración de la señal real (RSSI, %, velocidad de enlace) desde donde estás y pautas de colocación.
+- **Dispositivos que saturan**: prueba de saturación (bufferbloat) con 60 MB de descarga que mide la latencia en reposo y con carga, nota de A a F y latencia añadida. Los candidatos por tipo de aparato se marcan como tales: MiRed no ve el tráfico de cada uno.
+- **Antes y después**: mediciones de velocidad, latencia y saturación guardadas en SQLite, con comparación por pares y diferencias marcadas como mejor, peor o igual.
+- **Consejos accionables**: qué cambiar en el router, activar QoS si existe, recolocar el equipo y qué no esperar (sin promesas de milagro).
+- Nuevos endpoints: `GET /api/wifi`, `POST /api/wifi/bufferbloat`, `POST /api/wifi/measure`, `GET /api/wifi/measurements` y `DELETE /api/wifi/measurements/{id}`.
+- Capturas nuevas de la vista Wi-Fi (escritorio y móvil), sección `#wifi` en la landing y datos de ejemplo para `--sembrar-demo`.
+
+### Notas
+
+- MiRed no modifica la configuración del router: el cambio lo haces tú.
+- El análisis de canales es una estimación basada en las redes visibles y en la carga anunciada por cada router; no es un escáner de espectro.
+- «Medir ahora» y «Medir saturación» descargan hasta 60 MB y suben 3 MB de `speed.cloudflare.com`; solo al pulsarlos. En modo demostración están desactivados.
+
 ## v0.1.0 — 2026-12-25
 
 Primera versión pública de MiRed.

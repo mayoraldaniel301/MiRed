@@ -7,6 +7,7 @@
 **Mira quién está en tu Wi-Fi. Sin nube. Sin cuentas. Sin telemetría.**
 
 Escáner de red Wi-Fi local para Windows: dispositivos, salud de la red, alertas, historial y mapa visual.
+Desde la **v2.0** también analiza los canales y las bandas para ayudarte a **mejorar tu Wi-Fi**, con datos reales y sin prometer milagros.
 Todo se queda en tu PC.
 
 [![CI](https://github.com/mayoraldaniel301/MiRed/actions/workflows/ci.yml/badge.svg)](https://github.com/mayoraldaniel301/MiRed/actions/workflows/ci.yml)
@@ -38,10 +39,13 @@ Todas las capturas están hechas con MiRed en marcha sobre un conjunto de datos 
 | --- | --- |
 | ![Dispositivos](docs/capturas/escritorio-dispositivos.png) **Dispositivos**: búsqueda, filtros, orden y tarjetas | ![Salud](docs/capturas/escritorio-salud.png) **Salud**: 0–100 explicada punto por punto |
 | ![Historial](docs/capturas/escritorio-historial.png) **Historial**: gráficas, exportación y línea de tiempo | ![Inicio](docs/capturas/escritorio-inicio.png) **Inicio**: salud, mapa y últimas alertas |
+| ![Wi-Fi](docs/capturas/escritorio-wifi.png) **Wi-Fi (v2.0)**: recomendación de canal, bandas, ubicación del router y saturación | |
 
-| Móvil (390 px) | | | |
-| --- | --- | --- | --- |
-| ![Inicio móvil](docs/capturas/movil-inicio.png) | ![Mapa móvil](docs/capturas/movil-mapa.png) | ![Dispositivos móvil](docs/capturas/movil-dispositivos.png) | ![Salud móvil](docs/capturas/movil-salud.png) |
+| Móvil (390 px) | | | | |
+| --- | --- | --- | --- | --- |
+| ![Inicio móvil](docs/capturas/movil-inicio.png) | ![Mapa móvil](docs/capturas/movil-mapa.png) | ![Dispositivos móvil](docs/capturas/movil-dispositivos.png) | ![Salud móvil](docs/capturas/movil-salud.png) | ![Wi-Fi móvil](docs/capturas/movil-wifi.png) |
+
+> Las capturas de la vista Wi-Fi muestran el modo demostración (`--sembrar-demo`), con una red y unas mediciones inventadas. En el uso normal se ven tu red y tus mediciones reales; en modo demostración «Medir ahora» está desactivado.
 
 ## Funciones
 
@@ -64,11 +68,23 @@ Todas las capturas están hechas con MiRed en marcha sobre un conjunto de datos 
 | 14 | **Copia y restauración** | Backup JSON de dispositivos y ajustes (reconocimiento, nombres, notas, invitados) para pasar tu red a otro PC. No incluye alertas, historial ni el webhook. |
 | 15 | **Tema oscuro premium y PWA** | Auroras, cristal, acento configurable, respeto a `prefers-reduced-motion`, instalable en móvil. |
 
+### Mejora del Wi-Fi (v2.0)
+
+| | Función | Qué hace |
+| --- | --- | --- |
+| 16 | **Análisis de canales y recomendación** | Gráfica de ocupación por canal en 2,4, 5 y 6 GHz con las redes que Windows ve cerca (señal, canal y uso del canal que anuncia cada router). Recomienda canal y ancho, o dice que el actual ya está bien. Es una estimación, no un escáner de espectro. |
+| 17 | **Bandas 2,4 / 5 / 6 GHz y ancho** | Disponibilidad según el adaptador (`netsh wlan show drivers`) y las redes visibles, mejor opción por banda y aviso cuando Windows no expone el ancho actual. |
+| 18 | **Ubicación del router** | Valora la señal real desde donde estás (RSSI, %, velocidad de enlace) y da pautas de colocación. MiRed no busca el router físicamente. |
+| 19 | **Dispositivos que saturan** | Prueba de bufferbloat: descarga 60 MB de Cloudflare y compara la latencia en reposo y con carga (nota A–F y latencia añadida). Los candidatos (TV, consola, PC) son por tipo: MiRed no ve el tráfico de cada aparato. |
+| 20 | **Antes y después** | «Medir ahora» guarda velocidad, latencia y saturación en SQLite; eliges dos mediciones y ves el cambio en cada medida, marcado como mejor, peor o igual. |
+| 21 | **Consejos accionables y honestos** | Qué poner en el router, activar QoS si existe, recolocar el equipo y qué no esperar. MiRed no modifica tu router. |
+
 ## Cómo empezar
 
 1. Descarga **[MiRed-windows-x64.zip](https://github.com/mayoraldaniel301/MiRed/releases/latest)** y descomprímelo en una carpeta.
 2. Abre **`iniciar-mired.bat`**. Se arranca MiRed y se abre el panel en tu navegador.
 3. Pulsa **«Escanear ahora»** y, en unos segundos, verás los dispositivos del mapa y de la lista.
+4. Entra en **Wi-Fi** para ver canales, bandas, señal y saturación, y pulsa **«Medir ahora»** antes y después de cambiar algo en el router.
 
 El ZIP incluye el ejecutable y la interfaz; no necesitas instalar Rust, Node ni nada más.
 
@@ -115,8 +131,9 @@ Los datos viven en `datos/mired.db` (SQLite), dentro de la carpeta de MiRed o de
 - Las únicas conexiones salientes son:
   - `ipify.org`: tu IP pública, para mostrarla en Salud.
   - `1.1.1.1`: pings para medir la latencia a internet.
-  - `speed.cloudflare.com`: descarga y subida de prueba, **solo** al pulsar «Medir velocidad».
+  - `speed.cloudflare.com`: descarga y subida de prueba, **solo** al pulsar «Medir velocidad», «Medir ahora» o «Medir saturación» (hasta 60 MB de bajada y 3 MB de subida).
   - El **webhook** que configures (por ejemplo, Discord), solo al generarse una alerta.
+- El análisis de canales y bandas usa solo `netsh wlan` de Windows: no sale a internet ni toca la configuración del router.
 - Las copias de seguridad nunca incluyen el webhook y restaurarlas no lo modifica.
 
 Más detalle en [SECURITY.md](SECURITY.md).
@@ -154,7 +171,7 @@ cargo test
 node scripts\verificar-landing.mjs
 ```
 
-Los tests cubren, entre otras cosas: clasificación y normalización de dispositivos, fabricantes OUI, cálculo de salud y banda de velocidad, generación y resolución de alertas (incluido el umbral de horas y el modo invitado), copia de seguridad sin webhook y restauración, exportación CSV, saneado de nombre en onboarding y ajustes.
+Los tests cubren, entre otras cosas: clasificación y normalización de dispositivos, fabricantes OUI, cálculo de salud y banda de velocidad, generación y resolución de alertas (incluido el umbral de horas y el modo invitado), copia de seguridad sin webhook y restauración, exportación CSV, saneado de nombre en onboarding y ajustes. De la v2.0: lectura de `netsh wlan` en español e inglés (interfaz, redes, drivers), recomendación de canal en 2,4/5/6 GHz, aviso de canales DFS, detección de 6 GHz según el adaptador, valoración de la señal, notas de saturación, almacenamiento de mediciones y datos de demostración.
 
 ## Estructura del proyecto
 
@@ -166,6 +183,7 @@ MiRed/
 │  ├─ net.rs            Detección de red, ping y tabla ARP
 │  ├─ db.rs             SQLite (esquema y consultas)
 │  ├─ health.rs         Latencia, pérdida, DNS, IP pública y velocidad
+│  ├─ wifi.rs           Canales, bandas, ubicación, saturación y mediciones (v2.0)
 │  ├─ alerts.rs         Reglas de alertas
 │  ├─ notify.rs         Notificación de Windows
 │  ├─ webhook.rs        Webhook de Discord
@@ -202,6 +220,10 @@ Todo lo que hace la interfaz se puede usar desde `http://127.0.0.1:18082/api`:
 | `GET /api/history` | Historial y series para las gráficas. |
 | `GET /api/health/network` · `POST /api/health/speed` | Salud de la red y test de velocidad. |
 | `GET /api/security` | Análisis del Wi-Fi y consejos. |
+| `GET /api/wifi` | Análisis Wi-Fi: conexión actual, redes, canales, bandas, ubicación, saturación, consejos y mediciones. |
+| `POST /api/wifi/bufferbloat` | Prueba de saturación (descarga 60 MB y mide latencia con carga). |
+| `POST /api/wifi/measure` | Medición completa (canales + latencia + saturación + velocidad) y la guarda. |
+| `GET /api/wifi/measurements` · `DELETE /api/wifi/measurements/{id}` | Lista y borrado de mediciones para comparar antes/después. |
 | `GET /api/export/devices.csv\|json` · `history.csv\|json` | Exportaciones. |
 | `GET\|POST /api/backup` | Descargar copia y restaurarla. |
 | `GET\|POST /api/autostart` | Consultar y activar el inicio automático. |
@@ -215,6 +237,11 @@ Todo lo que hace la interfaz se puede usar desde `http://127.0.0.1:18082/api`:
 - **El escaneo de puertos es básico**: unos pocos puertos habituales en dispositivos de confianza, con confirmación. No es un escáner de vulnerabilidades.
 - **El ejecutable no está firmado.** Windows SmartScreen puede avisar la primera vez; el código está a la vista para compilarlo tú mismo.
 - **La salud de la red es orientativa**: mide lo que puede medir desde tu PC (latencia, pérdida, DNS, cifrado del Wi-Fi) y no sustituye a una herramienta profesional.
+- **MiRed no cambia la configuración de tu router**: recomienda canal, banda y ancho; el cambio lo haces tú.
+- **El análisis de canales es una estimación**: se basa en las redes que Windows ve cerca y en la ocupación que anuncia cada router. No mide el espectro. Si Windows solo muestra tu red, la app lo avisa y la recomendación es menos fiable; espera unos segundos y pulsa «Analizar» otra vez.
+- **Windows no siempre expone el ancho de canal actual**: si tu controlador no lo da, MiRed lo indica y recomienda uno; el valor real se ve en el router.
+- **No se ve el tráfico de cada dispositivo**: «Dispositivos que saturan» mide la saturación de la línea con carga y ordena candidatos por tipo de aparato, no por datos gastados.
+- **La velocidad y la saturación varían con el momento**: una sola medición no demuestra una mejora; compara dos o tres veces en condiciones parecidas. Solo se puede analizar 6 GHz si el adaptador y el router son Wi-Fi 6E o Wi-Fi 7.
 - **No «entra» en otros dispositivos**: MiRed lee lo que tu propia red deja ver. No descifra contraseñas ni accede a equipos ajenos.
 
 ¿Dudas? Están casi todas en [docs/PREGUNTAS-FRECUENTES.md](docs/PREGUNTAS-FRECUENTES.md).

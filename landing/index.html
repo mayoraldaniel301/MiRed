@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MiRed — Mira quién está en tu Wi-Fi, sin nube y sin cuentas</title>
-  <meta name="description" content="MiRed es un escáner de red Wi-Fi local para Windows: dispositivos, salud de la red, alertas e historial. Todo se queda en tu PC. Gratis, sin cuentas, sin telemetría." />
+  <meta name="description" content="MiRed es un escáner de red Wi-Fi local para Windows: dispositivos, salud de la red, alertas, historial y análisis de canales para mejorar tu Wi-Fi. Todo se queda en tu PC. Gratis, sin cuentas, sin telemetría." />
   <meta name="theme-color" content="#05070f" />
   <meta property="og:title" content="MiRed — Tu Wi-Fi, bajo control" />
-  <meta property="og:description" content="Escáner de red Wi-Fi local para Windows. Sin nube, sin cuentas, sin telemetría. Tus datos se quedan en tu PC." />
+  <meta property="og:description" content="Escáner de red Wi-Fi local para Windows, con análisis de canales y mejora del Wi-Fi. Sin nube, sin cuentas, sin telemetría. Tus datos se quedan en tu PC." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="escritorio-inicio.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -35,7 +35,9 @@
         <span>MiRed<small>TU RED, EN LOCAL</small></span>
       </a>
       <nav class="nav-links" aria-label="Secciones">
-        <a href="#video">Vídeo</a>        <a href="#funciones">Funciones</a>
+        <a href="#video">Vídeo</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#wifi">Wi-Fi</a>
         <a href="#como">Cómo funciona</a>
         <a href="#seguridad">Seguridad</a>
         <a href="#faq">Preguntas</a>
@@ -47,9 +49,9 @@
   <main id="top">
     <!-- HERO -->
     <div class="hero wrap">
-      <div class="badge"><i></i> v0.1.0 · Windows 10 y 11 · Gratis y de código abierto</div>
+      <div class="badge"><i></i> v2.0 · Windows 10 y 11 · Gratis y de código abierto</div>
       <h1>Mira quién está en tu Wi-Fi.<br /><span class="grad">Sin nube. Sin cuentas. Sin telemetría.</span></h1>
-      <p class="lead">MiRed escanea tu red local, reconoce cada dispositivo, te avisa cuando aparece alguien raro y te dice, con datos reales, cómo está tu conexión. Todo se queda en tu PC.</p>
+      <p class="lead">MiRed escanea tu red local, reconoce cada dispositivo, te avisa cuando aparece alguien raro, te dice con datos reales cómo está tu conexión y te ayuda a mejorar tu Wi-Fi. Todo se queda en tu PC.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://github.com/mayoraldaniel301/MiRed/releases/latest">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" /></svg>
@@ -78,7 +80,7 @@
       <div class="wrap">
         <span class="kicker">Funciones</span>
         <h2>Lo que necesitas para entender tu red</h2>
-        <p class="sub">Quince funciones reales, conectadas entre sí y con datos de verdad. Nada de botones decorativos.</p>
+        <p class="sub">Quince funciones reales más el análisis de Wi-Fi de la v2.0, conectadas entre sí y con datos de verdad. Nada de botones decorativos.</p>
 
         <div class="features">
           <article class="card">
@@ -160,6 +162,67 @@
       </div>
     </section>
 
+    <!-- WI-FI (v2.0) -->
+    <section id="wifi">
+      <div class="wrap">
+        <span class="kicker">Nuevo en la v2.0 · Mejora tu Wi-Fi</span>
+        <h2>Tu Wi-Fi, mejor donde de verdad se puede</h2>
+        <p class="sub">MiRed analiza los canales que ve alrededor, tu banda y su ancho, la señal que llega desde el router y si la red se atasca con carga. Te dice qué cambiar y qué no esperar. El cambio lo haces tú en el router.</p>
+
+        <div class="features">
+          <article class="card">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></div>
+            <h3>Análisis de canales y recomendación</h3>
+            <p>Gráfica de ocupación por canal en 2,4, 5 y 6 GHz con las redes que Windows ve cerca y la carga que anuncia cada router. Te señala el mejor canal y ancho, y te dice si el que usas ya está bien.</p>
+          </article>
+          <article class="card">
+            <div class="ico violet"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><circle cx="12" cy="20" r="1" fill="currentColor" /></svg></div>
+            <h3>Bandas 2,4, 5 y 6 GHz, y ancho de canal</h3>
+            <p>Compara qué hay en cada banda, cuál te conviene según tu señal y si tu adaptador admite 6 GHz. Te orienta con el ancho (20 MHz en 2,4; 80 MHz en 5) y avisa si Windows no expone el ancho actual.</p>
+          </article>
+          <article class="card">
+            <div class="ico green"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16v5H4zM7 16.5h.01M10 16.5h.01M12 10a4 4 0 0 1 3.5 2M12 6.5a8 8 0 0 1 7 4.5" /></svg></div>
+            <h3>Ubicación del router</h3>
+            <p>Mide la señal real desde donde estás (RSSI, porcentaje y velocidad de enlace) y la traduce a una valoración clara, con pautas de colocación: alto, centrado, lejos del metal y del microondas. No adivina dónde está tu router.</p>
+          </article>
+          <article class="card">
+            <div class="ico amber"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg></div>
+            <h3>Dispositivos que saturan</h3>
+            <p>Descarga 60 MB de prueba y mide la latencia en reposo y con la línea ocupada. Te da una nota de saturación y la latencia añadida. MiRed no ve el tráfico de cada aparato: los candidatos son por tipo (TV, consola, PC), no por datos gastados.</p>
+          </article>
+          <article class="card">
+            <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m7 15 4-5 3 3 4-6" /></svg></div>
+            <h3>Antes y después</h3>
+            <p>Guarda mediciones de velocidad, latencia y saturación en tu SQLite y compara dos: ves el cambio en cada medida. Si un cambio no ayuda o la diferencia es ruido de una sola medición, también se dice.</p>
+          </article>
+          <article class="card">
+            <div class="ico violet"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z" /></svg></div>
+            <h3>Consejos accionables y honestos</h3>
+            <p>Pasos concretos: qué canal y ancho poner en el router, activar QoS si tu router lo tiene, recolocar el equipo. Sin promesas: cambiar el canal reduce interferencias; no sube la velocidad que contrataste.</p>
+          </article>
+        </div>
+
+        <div class="wifi-shots">
+          <figure class="wifi-shot">
+            <img src="escritorio-wifi.png" width="1440" height="1250" loading="lazy" alt="Vista Wi-Fi de MiRed en escritorio: recomendación de canal, gráfica de ocupación de canales, bandas, ubicación del router, saturación y comparación antes y después" />
+            <figcaption>Análisis de canales, recomendación y saturación</figcaption>
+          </figure>
+          <figure class="wifi-phone">
+            <img src="movil-wifi.png" width="390" height="844" loading="lazy" alt="Vista Wi-Fi de MiRed en un móvil: recomendación de canal y navegación inferior" />
+            <figcaption>La misma vista en el móvil (390 px)</figcaption>
+          </figure>
+        </div>
+
+        <div class="panel wifi-honest">
+          <span class="tag amber">Sin milagros</span>
+          <h3>Lo que la v2.0 no hace</h3>
+          <p>No cambia la configuración de tu router: MiRed te dice qué poner y tú lo aplicas en el panel del router.</p>
+          <p>No lee el tráfico de cada dispositivo ni descubre quién gasta tu ancho de banda: mide si la línea se atasca con carga y ordena candidatos por tipo de aparato.</p>
+          <p>No mide el espectro radioeléctrico: el análisis de canales se basa en las redes que Windows ve cerca y en la ocupación que anuncian. Si Windows solo muestra tu red, MiRed lo dice en vez de inventar.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- CAPTURAS -->
     <section id="capturas">
       <div class="wrap">
@@ -229,7 +292,7 @@
           </div>
           <div class="step">
             <h3>Reconoce y revisa</h3>
-            <p>Marca lo que conoces, mira las alertas y entra en Salud para ver la puntuación y los consejos.</p>
+            <p>Marca lo que conoces, mira las alertas y entra en Salud o en Wi-Fi para ver la puntuación, los canales y los consejos.</p>
           </div>
         </div>
 
@@ -287,7 +350,7 @@
             </div>
             <div class="safe-item honest">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01" /><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /></svg>
-              <div><h4>Las únicas conexiones externas que hace</h4><p>Para medir tu conexión, MiRed consulta <code>ipify.org</code> (tu IP pública), descarga y sube datos de prueba con <code>speed.cloudflare.com</code> si pulsas «Medir velocidad», y envía el aviso a tu webhook de Discord si lo configuras. Nada más.</p></div>
+              <div><h4>Las únicas conexiones externas que hace</h4><p>Para medir tu conexión, MiRed consulta <code>ipify.org</code> (tu IP pública), hace pings a <code>1.1.1.1</code>, descarga y sube datos de prueba con <code>speed.cloudflare.com</code> si pulsas «Medir velocidad», «Medir ahora» o «Medir saturación» (60 MB de bajada y 3 MB de subida), y envía el aviso a tu webhook de Discord si lo configuras. Nada más.</p></div>
             </div>
           </div>
 
@@ -321,9 +384,9 @@
 
         <div class="download">
           <div class="dl-main">
-            <span class="tag">Última versión · v0.1.0</span>
+            <span class="tag">Última versión · v2.0</span>
             <h3>MiRed para Windows</h3>
-            <p>Escáner de red Wi-Fi local, con interfaz web incluida. No necesita instalador ni permisos de administrador para funcionar.</p>
+            <p>Escáner de red Wi-Fi local y análisis para mejorar tu Wi-Fi, con interfaz web incluida. No necesita instalador ni permisos de administrador para funcionar.</p>
             <a class="btn btn-primary" href="https://github.com/mayoraldaniel301/MiRed/releases/latest">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M5 21h14" /></svg>
               Descargar MiRed-windows-x64.zip
@@ -332,6 +395,7 @@
             <ul class="checks">
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> ZIP portable: descomprimir y ejecutar <code>iniciar-mired.bat</code></li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Incluye la interfaz web: no hay que instalar Node ni nada más</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Novedad v2.0: análisis de canales, bandas, ubicación del router, saturación y antes/después</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Arranque automático con Windows opcional, con un clic</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg> Código abierto (MIT) y compilable con <code>cargo build --release</code></li>
             </ul>
@@ -380,6 +444,14 @@
             <p>No. Dispositivos, alertas e historial se guardan en un archivo SQLite dentro de tu PC. No hay cuentas, ni nube, ni telemetría. Las únicas conexiones a internet son las que se explican abajo y solo ocurren cuando corresponden.</p>
           </details>
           <details>
+            <summary>¿MiRed cambia la configuración de mi router o me sube la velocidad de internet?</summary>
+            <p>No. MiRed <strong>no modifica tu router</strong>: te dice qué canal, banda o ancho conviene poner según lo que mide, y el cambio lo haces tú desde el panel del router. Tampoco sube la velocidad que contrataste: cambiar de canal o de banda reduce interferencias y cortes si los hay, pero los límites reales son tu router, tu operador y la distancia.</p>
+          </details>
+          <details>
+            <summary>¿Puedo ver qué dispositivo me está gastando el ancho de banda?</summary>
+            <p>No directamente. MiRed no puede leer el tráfico de cada aparato porque tu router no se lo cuenta a un programa del PC. Lo que sí hace es medir si tu conexión se atasca cuando hay carga (bufferbloat): descarga 60 MB de prueba y compara la latencia en reposo con la latencia con la línea ocupada. Además te muestra candidatos por tipo de aparato (TV, consola, PC) dejando claro que es por tipo, no por datos gastados.</p>
+          </details>
+          <details>
             <summary>¿Funciona en Windows, macOS o Linux?</summary>
             <p>El release oficial es para <strong>Windows 10 y 11 de 64 bits</strong>: el escaneo usa herramientas nativas de Windows (ping y la tabla ARP). El código es Rust y la interfaz web; compilarlo para otros sistemas puede requerir adaptar esa parte, y no está probado ni soportado en esta versión.</p>
           </details>
@@ -389,7 +461,7 @@
           </details>
           <details>
             <summary>¿Por qué no veo un icono en la bandeja de Windows?</summary>
-            <p>Porque no lo hay en la v0.1.0. El inicio automático con Windows funciona (abre MiRed en segundo plano y enciende el servidor local), pero para cerrarlo se usa el Administrador de tareas o el script <code>desactivar-inicio-automatico.bat</code>. Está anotado como mejora futura.</p>
+            <p>Porque no lo hay en la v2.0. El inicio automático con Windows funciona (abre MiRed en segundo plano y enciende el servidor local), pero para cerrarlo se usa el Administrador de tareas o el script <code>desactivar-inicio-automatico.bat</code>. Está anotado como mejora futura.</p>
           </details>
           <details>
             <summary>¿MiRed sirve para «entrar» en otros dispositivos o también para vigilar a alguien?</summary>
@@ -401,7 +473,7 @@
           </details>
           <details>
             <summary>¿Qué se envía a internet exactamente?</summary>
-            <p>Para la salud de tu red: consulta tu IP pública a <code>ipify.org</code> y hace pings a <code>1.1.1.1</code> (Cloudflare). Para el test de velocidad (solo si lo pulsas): descarga 10 MB y sube 3 MB a <code>speed.cloudflare.com</code>. Para las alertas: si configuras un webhook, manda un mensaje a esa URL de Discord. Nada de eso identifica a tu red más allá de lo normal para cualquier conexión a internet.</p>
+            <p>Para la salud de tu red: consulta tu IP pública a <code>ipify.org</code> y hace pings a <code>1.1.1.1</code> (Cloudflare). Para las pruebas de velocidad, saturación y «Medir ahora» (solo si las pulsas): descarga hasta 60 MB y sube 3 MB de prueba con <code>speed.cloudflare.com</code>. Para las alertas: si configuras un webhook, manda un mensaje a esa URL de Discord. El análisis de canales y bandas no usa internet: lee lo que Windows ve de tu Wi-Fi. Nada de eso identifica a tu red más allá de lo normal para cualquier conexión a internet.</p>
           </details>
           <details>
             <summary>¿Necesito instalar algo más?</summary>
@@ -412,8 +484,8 @@
             <p>Borra la carpeta que extrajiste. Si activaste el inicio automático, ejecuta antes <code>desactivar-inicio-automatico.bat</code>. No se escriben archivos en el registro ni en otras carpetas del sistema.</p>
           </details>
           <details>
-            <summary>¿Por qué el Wi-Fi dice «DIGIFIBRA-PLUS-…» en las capturas?</summary>
-            <p>Las capturas están hechas con un conjunto de datos de demostración (<code>--sembrar-demo</code>) para mostrar la app con datos realistas sin publicar la red de nadie. Los nombres de red y dispositivos que ves en la landing son inventados; las capturas de la app son reales, tomadas con MiRed en marcha.</p>
+            <summary>¿Los nombres de red y las mediciones de las capturas son reales?</summary>
+            <p>No: las capturas están hechas con un conjunto de datos de demostración (<code>--sembrar-demo</code>) para mostrar la app con datos realistas sin publicar la red de nadie. Los nombres de red, dispositivos y mediciones que ves en la landing son inventados; las capturas son de la app real en marcha, y en uso normal MiRed muestra tu red y tus mediciones de verdad. En ese modo de demostración, «Medir ahora» queda desactivado.</p>
           </details>
         </div>
       </div>
@@ -435,7 +507,7 @@
           </g>
           <circle cx="256" cy="342" r="34" fill="url(#lg-foot)" />
         </svg>
-        MiRed <span style="font-weight: 400; color: var(--muted)">· v0.1.0 · MIT</span>
+        MiRed <span style="font-weight: 400; color: var(--muted)">· v2.0 · MIT</span>
       </div>
       <nav aria-label="Enlaces del pie">
         <a href="#funciones">Funciones</a>

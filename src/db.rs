@@ -1,4 +1,5 @@
 use crate::models::{Alert, Device, Event, PortResult, ScanRecord, Settings};
+use crate::wifi::Measurement;
 use rusqlite::{params, Connection, OptionalExtension};
 use std::path::Path;
 use std::sync::Mutex;
@@ -59,6 +60,25 @@ CREATE TABLE IF NOT EXISTS snapshots (
   total INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_snapshots_ts ON snapshots(ts);
+CREATE TABLE IF NOT EXISTS wifi_measurements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts INTEGER NOT NULL,
+  band TEXT NOT NULL DEFAULT '',
+  channel INTEGER,
+  width_mhz INTEGER,
+  signal_pct INTEGER,
+  rssi_dbm INTEGER,
+  utilization_pct INTEGER,
+  stations INTEGER,
+  router_ms REAL,
+  internet_ms REAL,
+  loss_pct REAL,
+  loaded_router_ms REAL,
+  loaded_internet_ms REAL,
+  added_ms REAL,
+  down_mbps REAL,
+  up_mbps REAL
+);
 ";
 
 const DEVICE_COLS: &str = "id, mac, ip, hostname, vendor, kind, type_locked, custom_name, trust, first_seen, last_seen, online, is_local, guest_until, notes, ports, ports_at, missing_notified";
@@ -364,6 +384,66 @@ impl Db {
             Err(_) => Vec::new(),
         }
     }
+
+    // ---------- mediciones de Wi-Fi (antes / después) ----------
+
+    const WIFI_COLS: &'static str = "id, ts, band, channel, width_mhz, signal_pct, rssi_dbm, utilization_pct, stations, router_ms, internet_ms, loss_pct, loaded_router_ms, loaded_internet_ms, added_ms, down_mbps, up_mbps";
+
+    fn row_to_measurement(r: &rusqlite::Row<'_>) -> rusqlite::Result<Measurement> {
+        Ok(Measurement {
+            id: r.get(0)?,
+            ts: r.get(1)?,
+            band: r.get(2)?,
+            channel: r.get(3)?,
+            width_mhz: r.get(4)?,
+            signal_pct: r.get(5)?,
+            rssi_dbm: r.get(6)?,
+            utilization_pct: r.get(7)?,
+            stations: r.get(8)?,
+            router_ms: r.get(9)?,
+            internet_ms: r.get(10)?,
+            loss_pct: r.get(11)?,
+            loaded_router_ms: r.get(12)?,
+            loaded_internet_ms: r.get(13)?,
+            added_ms: r.get(14)?,
+            down_mbps: r.get(15)?,
+            up_mbps: r.get(16)?,
+        })
+    }
+
+    pub fn add_wifi_measurement(&self, m: &Measurement) -> i64 {
+        let conn = self.lock();
+        let _ = conn.execute(
+            "INSERT INTO wifi_measurements (ts, band, channel, width_mhz, signal_pct, rssi_dbm, utilization_pct, stations, router_ms, internet_ms, loss_pct, loaded_router_ms, loaded_internet_ms, added_ms, down_mbps, up_mbps)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16)",
+            params![
+                m.ts, m.band, m.channel, m.width_mhz, m.signal_pct, m.rssi_dbm, m.utilization_pct, m.stations,
+                m.router_ms, m.internet_ms, m.loss_pct, m.loaded_router_ms, m.loaded_internet_ms, m.added_ms, m.down_mbps, m.up_mbps
+            ],
+        );
+        conn.last_insert_rowid()
+    }
+
+    /// Mediciones de Wi-Fi, de la más reciente a la más antigua.
+    pub fn list_wifi_measurements(&self, limit: i64) -> Vec<Measurement> {
+        let conn = self.lock();
+        let mut stmt = match conn.prepare(&format!(
+            "SELECT {} FROM wifi_measurements ORDER BY ts DESC, id DESC LIMIT ?1",
+            Self::WIFI_COLS
+        )) {
+            Ok(s) => s,
+            Err(_) => return Vec::new(),
+        };
+        let rows = stmt.query_map(params![limit], Self::row_to_measurement);
+        match rows {
+            Ok(it) => it.filter_map(|r| r.ok()).collect(),
+            Err(_) => Vec::new(),
+        }
+    }
+
+    pub fn delete_wifi_measurement(&self, id: i64) -> bool {
+        self.lock().execute("DELETE FROM wifi_measurements WHERE id = ?1", params![id]).unwrap_or(0) > 0
+    }
 }
 
 #[cfg(test)]
@@ -404,6 +484,24 @@ mod tests {
         let got = db.settings();
         assert_eq!(got.user_name, "Ana");
         assert!(got.daily_summary);
+    }
+
+    #[test]
+    fn wifi_measurements_roundtrip() {
+        let db = Db::open_in_memory().unwrap();
+        let m = Measurement {
+            id: 0, ts: 100, band: "5".into(), channel: Some(36), width_mhz: Some(80), signal_pct: Some(80), rssi_dbm: Some(-55),
+            utilization_pct: Some(12), stations: Some(4), router_ms: Some(3.0), internet_ms: Some(15.0), loss_pct: Some(0.0),
+            loaded_router_ms: Some(10.0), loaded_internet_ms: Some(25.0), added_ms: Some(10.0), down_mbps: Some(300.0), up_mbps: Some(100.0),
+        };
+        let id = db.add_wifi_measurement(&m);
+        assert!(id > 0);
+        let list = db.list_wifi_measurements(10);
+        assert_eq!(list.len(), 1);
+        assert_eq!(list[0].channel, Some(36));
+        assert_eq!(list[0].added_ms, Some(10.0));
+        assert!(db.delete_wifi_measurement(id));
+        assert!(db.list_wifi_measurements(10).is_empty());
     }
 
     #[test]
